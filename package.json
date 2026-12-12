@@ -1,0 +1,27 @@
+{
+  "name": "dsh-model-autostart",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "description": "dsh-model 引擎与 bridge 自动拉起（无 systemd 环境：proot / 容器 / WSL / Termux）",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-model",
+    "autostart",
+    "proot",
+    "no-systemd",
+    "cli-proxy-api"
+  ],
+  "license": "MIT"
+}
