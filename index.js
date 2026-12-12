@@ -18,7 +18,9 @@ export const inject = []
 const IS_WIN = process.platform === 'win32'
 const ENGINE_BIN_NAME = IS_WIN ? 'cli-proxy-api.exe' : 'cli-proxy-api'
 const DSH_HOME = process.env.DSH_HOME || join(homedir(), '.dsh')
-const MODEL_HOME = process.env.DSH_MODEL_HOME || join(homedir(), '.dsh-model')
+// dsh-model 的家目录：优先 DSH_MODEL_HOME；否则在 DSH_HOME 下找 dsh-model
+// （本机 dsh-model 装在 $DSH_HOME/dsh-model，不是 ~/.dsh-model）
+const MODEL_HOME = process.env.DSH_MODEL_HOME || join(DSH_HOME, 'dsh-model')
 
 /** dsh-model 的命令行入口：命令行包在哪个 profile 的 node_modules 里就找哪个 */
 function findCli() {
