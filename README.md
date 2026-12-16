@@ -57,13 +57,16 @@ dsh 启动 4 秒后检查两个服务，不在就拉起来；之后每 2 分钟�
 打开 `dsh web` 的插件页 →「添加插件」，输入：
 
 ```
-github:389377616/dsh-model-autostart
+https://github.com/389377616/dsh-model-autostart/releases/latest/download/dsh-model-autostart.tgz
 ```
+
+> release 压缩包直链走普通 HTTPS 下载，不依赖 git——被 TLS 指纹
+> 过滤的网络里也能装（`github:` 源要求宿主用 git 连 GitHub，会超时）。
 
 装完**重启引擎**。命令行等效：
 
 ```bash
-dsh plugin add github:389377616/dsh-model-autostart
+dsh plugin add https://github.com/389377616/dsh-model-autostart/releases/latest/download/dsh-model-autostart.tgz
 ```
 
 ### 手动装
